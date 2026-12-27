@@ -1,0 +1,97 @@
+name: Refresh pixel profile
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/profile.yml']
+  schedule:
+    - cron: '17 3 * * *'
+permissions:
+  contents: write
+concurrency: pixel-profile
+jobs:
+  draw:
+    if: github.repository == 'cobraroot404-a11y/cobraroot404-a11y'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m pip install Pillow
+      - name: Render profile artwork
+        shell: python
+        run: |
+          from PIL import Image
+          from pathlib import Path
+          
+          import io,urllib.request,random,html
+          user='cobraroot404-a11y'
+          def fetch(url,local):
+           
+           return urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'gautham-profile'}),timeout=30).read()
+          import base64
+          raw=fetch('https://avatars.githubusercontent.com/u/323828099?v=4','avatar.jpg')
+          original=Image.open(io.BytesIO(raw))
+          mime=Image.MIME[original.format]
+          data=base64.b64encode(raw).decode()
+          im=original.convert('RGB').crop((43,0,417,374)).resize((54,54),Image.Resampling.LANCZOS)
+          out=Path('assets');out.mkdir(exist_ok=True)
+          projects=[('enterprise-ai-ops-platform','Enterprise AI Operations','Cited answers from maintenance manuals','pgvector   /   FastAPI   /   RAG'),('embedded-device-power-analytics','Device Power Analytics','Live energy use and device anomalies','MQTT   /   TimescaleDB   /   React'),('factoryops-fault-diagnosis','FactoryOps','From motor faults to recovery checks','Python   /   RabbitMQ   /   SQL'),('fraudshield','FraudShield','Transaction risk and shared devices','Node2Vec   /   MongoDB   /   ML'),('cross-modal-zero-shot-classification','Zero-Shot Classifier','Rank image labels without retraining','OpenCLIP   /   PyTorch   /   Streamlit'),('smart-bathroom-ventilation','Smart Ventilation','Humidity control with offline fallback','ESP32   /   MQTT   /   Python')]
+          font=['01111/10000/10000/10111/10001/10001/01111','01110/10001/10001/11111/10001/10001/10001','10001/10001/10001/10001/10001/10001/01110','11111/00100/00100/00100/00100/00100/00100','10001/10001/10001/11111/10001/10001/10001','','10001/11011/10101/10101/10001/10001/10001'];font[5]=font[1]
+          for mode in ['dark','light']:
+           random.seed(16);dark=mode=='dark'
+           bg,ink,sub,line,red=('#0d1117','#f0f4fa','#9daab9','#262f39','#ff4248') if dark else ('#ffffff','#161c26','#525e6d','#e5e9ee','#c91425')
+           pal=[line,'#76121e','#bc1928','#f62c37','#ff6464'] if dark else [line,'#ffb9bb','#ff7579','#e72b36','#a10d20']
+           def rect(x,y,w,h,c,fx=''):
+            a.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="1" fill="{c}" {fx}/>')
+           def txt(x,y,v,z=16,c=None,b=400):
+            a.append(f'<text x="{x}" y="{y}" fill="{c or ink}" font-family="DejaVu Sans Mono,monospace" font-size="{z}" font-weight="{b}">{html.escape(v)}</text>')
+           def init(w,h):
+            global a
+            a=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}"><style>@keyframes load{{0%{{opacity:0;transform:translateY(5px)}}100%{{opacity:1;transform:translateY(0)}}}}@keyframes blink{{50%{{opacity:.2}}}}@media(prefers-reduced-motion:reduce){{rect,g{{animation:none!important}}}}</style>']
+            rect(0,0,w,h,bg)
+           def save(name): (out/(name+'-'+mode+'.svg')).write_text(''.join(a)+'</svg>',encoding='utf8')
+           def fx(d):return f'style="animation:load .32s {d:.2f}s both"'
+           def label(x,y,v):
+            rect(x,y-11,10,10,red);txt(x+21,y,v,17,ink,700)
+           init(960,292)
+           if not dark:
+            a.append(f'<image x="5" y="5" width="282" height="282" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="data:{mime};base64,{data}"/>')
+           for y in range(54 if dark else 0):
+            for x in range(54):
+             r,g,b=im.getpixel((x,y))
+             if min(r,g,b)>236:continue
+             f=(r*.26+g*.57+b*.17)/255
+             if not dark:f=1-f
+             c='#%02x%02x%02x'%(int(86+169*min(1,f*1.7)),int(9+89*f*f),int(17+70*f*f))
+             rect(14+x*5,11+y*5,4.65,4.65,c,fx(random.random()*.82))
+           txt(319,51,'GAUTHAM ELAMPIRAI   /   CHENNAI, IN',16,sub)
+           for i,glyph in enumerate(font):
+            for y,row in enumerate(glyph.split('/')):
+             for x,k in enumerate(row):
+              if k=='1':rect(319+(i*6+x)*15,75+y*15,13.5,13.5,random.choice([red,red,pal[3],red,pal[4]]),fx(.12+i*.085+random.random()*.65))
+           txt(319,222,'Applied AI  /  Data Engineering  /  Cloud',23,ink,700)
+           txt(319,259,'M.Tech in Cloud Computing  ·  SRMIST',17,sub);rect(719,244,10,17,red,'style="animation:blink 1.4s infinite"')
+           save('hero')
+           init(960,354)
+           label(16,33,'about');txt(99,33,'git log --oneline',14,sub)
+           rect(22,63,2,132,pal[2])
+           for i,(tag,t) in enumerate([('HEAD','Building AI tools for maintenance and operations teams'),('data','Built batch ETL in Databricks with PySpark and Delta Lake'),('ai','Built a retrieval assistant with citations and human review'),('iot','Tracked energy use across simulated device fleets'),('ml','Presented fraud detection research at ASIACONF 2026')]):
+            y=70+i*32;rect(17,y-11,12,12,red);txt(47,y,tag,15,red,700);txt(129,y,t,17)
+           label(16,246,'stack');txt(99,246,'ls ./tools',14,sub)
+           for i,(v,name,c) in enumerate([('Py','Python','#4195db'),('SQL','SQL','#598ee1'),('DB','Databricks','#fc4830'),('Sp','PySpark','#ed7522'),('Pg','Postgres','#4389bb'),('API','FastAPI','#0aa790'),('TS','TypeScript','#307bce'),('Dk','Docker','#248fe7'),('AWS','AWS','#e78a12'),('git','Git','#f65032')]):
+            x=19+i*94;a.append('<g '+fx(i*.055+.15)+'>');rect(x+7,272,49,39,c);txt(x+31-len(v)*5.4,298,v,18,'#ffffff',700);txt(x+31-len(name)*4.2,334,name,14);a.append('</g>')
+           save('overview')
+           for i,(slug,title,desc,tools) in enumerate(projects):
+            init(468,128);rect(0,0,468,1,line);rect(6,22,12,12,red);txt(30,35,title,20,ink,700);txt(422,35,'0'+str(i+1),15,sub);txt(7,71,desc,17);txt(7,106,tools,15,sub);save(str(i))
+          
+          if not Path("README.md").exists() or Path("README.md").read_text().startswith("## Hi there") and "Here are some ideas to get you started:" in Path("README.md").read_text() or Path("README.md").read_text().strip() in ("", "# cobraroot404-a11y"):
+           Path("README.md").write_text('<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg"><img width="100%" alt="Gautham Elampirai | Applied AI, Data Engineering and Cloud" src="./assets/hero-light.svg"></picture>\n\n<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/overview-dark.svg"><img width="100%" alt="Applied AI, data pipelines and technical stack" src="./assets/overview-light.svg"></picture>\n\n### Selected projects\n\n<p>\n<a href="https://github.com/cobraroot404-a11y/enterprise-ai-ops-platform"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/0-dark.svg"><img width="49%" alt="Enterprise AI Operations | Cited answers from maintenance manuals" src="./assets/0-light.svg"></picture></a><a href="https://github.com/cobraroot404-a11y/embedded-device-power-analytics"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/1-dark.svg"><img width="49%" alt="Device Power Analytics | Live energy use and device anomalies" src="./assets/1-light.svg"></picture></a><br>\n<a href="https://github.com/cobraroot404-a11y/factoryops-fault-diagnosis"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/2-dark.svg"><img width="49%" alt="FactoryOps | From motor faults to recovery checks" src="./assets/2-light.svg"></picture></a><a href="https://github.com/cobraroot404-a11y/fraudshield"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/3-dark.svg"><img width="49%" alt="FraudShield | Transaction risk and shared devices" src="./assets/3-light.svg"></picture></a><br>\n<a href="https://github.com/cobraroot404-a11y/cross-modal-zero-shot-classification"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/4-dark.svg"><img width="49%" alt="Zero-Shot Classifier | Rank image labels without retraining" src="./assets/4-light.svg"></picture></a><a href="https://github.com/cobraroot404-a11y/smart-bathroom-ventilation"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/5-dark.svg"><img width="49%" alt="Smart Ventilation | Humidity control with offline fallback" src="./assets/5-light.svg"></picture></a><br>\n</p>\n\n**[LinkedIn](https://www.linkedin.com/in/gautham-elampirai-1a55581b5)** &nbsp; / &nbsp; [All repositories](https://github.com/cobraroot404-a11y?tab=repositories)\n')
+      - name: Publish only changed assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets/*.svg
+          git diff --cached --quiet || git commit -m "Refresh profile artwork"
+          git push
