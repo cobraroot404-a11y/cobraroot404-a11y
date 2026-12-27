@@ -49,15 +49,18 @@ jobs:
             a.append(f'<text x="{x}" y="{y}" fill="{c or ink}" font-family="DejaVu Sans Mono,monospace" font-size="{z}" font-weight="{b}">{html.escape(v)}</text>')
            def init(w,h):
             global a
-            a=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}"><style>@keyframes load{{0%{{opacity:0;transform:translateY(5px)}}100%{{opacity:1;transform:translateY(0)}}}}@keyframes blink{{50%{{opacity:.2}}}}@media(prefers-reduced-motion:reduce){{rect,g{{animation:none!important}}}}</style>']
+            a=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}"><style>@keyframes arrive{{from{{opacity:.13;transform:translateY(6px)}}to{{opacity:1;transform:translateY(0)}}}}@keyframes pulse{{0%,18%,100%{{opacity:1}}6%{{opacity:.63}}12%{{opacity:1}}}}@keyframes sweep{{0%{{transform:translateX(-380px)}}30%,100%{{transform:translateX(1040px)}}}}@keyframes breathe{{0%,100%{{opacity:.35}}50%{{opacity:1}}}}@media(prefers-reduced-motion:reduce){{*{{animation:none!important}}.shine{{display:none}}}}</style>']
             rect(0,0,w,h,bg)
            def save(name): (out/(name+'-'+mode+'.svg')).write_text(''.join(a)+'</svg>',encoding='utf8')
-           def fx(d):return f'style="animation:load .32s {d:.2f}s both"'
+           def fx(d):return f'style="animation:arrive .85s cubic-bezier(.2,.75,.24,1) {d:.3f}s backwards"'
+           def wave(d):return f'style="animation:arrive .95s ease-out {d:.3f}s backwards,pulse 10s ease-in-out {d+3:.3f}s infinite"'
            def label(x,y,v):
             rect(x,y-11,10,10,red);txt(x+21,y,v,17,ink,700)
            init(960,292)
            if not dark:
             a.append(f'<image x="5" y="5" width="282" height="282" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="data:{mime};base64,{data}"/>')
+           groups=[[] for _ in range(48)]
+           rng=random.Random(41)
            if dark:
             for y in range(90):
              row=[im.getpixel((x,y)) for x in range(90)]
@@ -68,28 +71,36 @@ jobs:
               f=((r*.30+g*.53+b*.17)/255)**.83
               c='#%02x%02x%02x'%(int(75+180*min(1,f*1.4)),int(8+107*f**2),int(16+78*f**2))
               rect(12+x*3,11+y*3,3,3,c,'shape-rendering="crispEdges"')
+              groups[int(y*.34+rng.random()*17)].append(a.pop())
+           for j,bucket in enumerate(groups):
+            if bucket:a.append('<g '+wave(j*.026)+'>'+''.join(bucket)+'</g>')
            txt(319,42,'GAUTHAM ELAMPIRAI   /   CHENNAI, IN',16,sub)
            for i,glyph in enumerate(font):
             for y,row in enumerate(glyph.split('/')):
              for x,k in enumerate(row):
-              if k=='1':rect(319+(i*6+x)*15,62+y*15,13.5,13.5,random.choice([red,red,pal[3],red,pal[4]]),fx(.12+i*.085+random.random()*.65))
+              if k=='1':rect(319+(i*6+x)*15,62+y*15,13.5,13.5,random.choice([red,red,pal[3],red,pal[4]]),wave(.28+i*.158+x*.028+y*.035+random.random()*.13))
            txt(319,207,'M.Tech Cloud Computing | Forward-Deployed & AI/ML Engineering |',16.5,ink,700)
            txt(319,239,'RAG & LLMs | Python | FastAPI | Cloud-Native Systems',16.5,ink,700)
+           a.append('<defs><linearGradient id="shine"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="letters">'+''.join(el.split(' style=')[0]+'/>' for el in a if el.startswith('<rect ') and 'width="13.5"' in el)+'</clipPath></defs><g clip-path="url(#letters)"><path class="shine" fill="url(#shine)" d="M0 55h115L54 170H-61Z" style="animation:sweep 10s ease-in-out 2s infinite"/></g>')
+           rect(842,225,8,16,red,'style="animation:breathe 2.4s ease-in-out infinite"')
            save('hero')
            init(960,354)
            label(16,33,'about');txt(99,33,'git log --oneline',14,sub)
            rect(22,63,2,132,pal[2])
            for i,(tag,t) in enumerate([('HEAD','Building AI tools for maintenance and operations teams'),('data','Built batch ETL in Databricks with PySpark and Delta Lake'),('ai','Built a retrieval assistant with citations and human review'),('iot','Tracked energy use across simulated device fleets'),('ml','Presented fraud detection research at ASIACONF 2026')]):
-            y=70+i*32;rect(17,y-11,12,12,red);txt(47,y,tag,15,red,700);txt(129,y,t,17)
+            a.append('<g '+fx(.32+i*.125)+'>');y=70+i*32;rect(17,y-11,12,12,red);txt(47,y,tag,15,red,700);txt(129,y,t,17);a.append("</g>")
            label(16,246,'stack');txt(99,246,'ls ./tools',14,sub)
            for i,(v,name,c) in enumerate([('Py','Python','#4195db'),('SQL','SQL','#598ee1'),('DB','Databricks','#fc4830'),('Sp','PySpark','#ed7522'),('Pg','Postgres','#4389bb'),('API','FastAPI','#0aa790'),('TS','TypeScript','#307bce'),('Dk','Docker','#248fe7'),('AWS','AWS','#e78a12'),('git','Git','#f65032')]):
-            x=19+i*94;a.append('<g '+fx(i*.055+.15)+'>');rect(x+7,272,49,39,c);txt(x+31-len(v)*5.4,298,v,18,'#ffffff',700);txt(x+31-len(name)*4.2,334,name,14);a.append('</g>')
+            x=19+i*94;a.append('<g '+fx(i*.09+.68)+'>');rect(x+7,272,49,39,c);txt(x+31-len(v)*5.4,298,v,18,'#ffffff',700);txt(x+31-len(name)*4.2,334,name,14);a.append('</g>')
            save('overview')
            for i,(slug,title,desc,tools) in enumerate(projects):
-            init(468,128);rect(0,0,468,1,line);rect(6,22,12,12,red);txt(30,35,title,20,ink,700);txt(422,35,'0'+str(i+1),15,sub);txt(7,71,desc,17);txt(7,106,tools,15,sub);save(str(i))
+            init(468,128);a.append("<g "+fx(.45+i*.12)+">");rect(0,0,468,1,line);rect(6,22,12,12,red);txt(30,35,title,20,ink,700);txt(422,35,'0'+str(i+1),15,sub);txt(7,71,desc,17);txt(7,106,tools,15,sub);a.append("</g>");save(str(i))
           
           if not Path("README.md").exists() or Path("README.md").read_text().startswith("## Hi there") and "Here are some ideas to get you started:" in Path("README.md").read_text() or Path("README.md").read_text().strip() in ("", "# cobraroot404-a11y"):
            Path("README.md").write_text('<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg"><img width="100%" alt="Gautham Elampirai | M.Tech Cloud Computing | Forward-Deployed &amp; AI/ML Engineering | RAG &amp; LLMs | Python | FastAPI | Cloud-Native Systems" src="./assets/hero-light.svg"></picture>\n\n<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/overview-dark.svg"><img width="100%" alt="Applied AI, data pipelines and technical stack" src="./assets/overview-light.svg"></picture>\n\n### Selected projects\n\n<p>\n<a href="https://github.com/cobraroot404-a11y/enterprise-ai-ops-platform"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/0-dark.svg"><img width="49%" alt="Enterprise AI Operations | Cited answers from maintenance manuals" src="./assets/0-light.svg"></picture></a><a href="https://github.com/cobraroot404-a11y/embedded-device-power-analytics"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/1-dark.svg"><img width="49%" alt="Device Power Analytics | Live energy use and device anomalies" src="./assets/1-light.svg"></picture></a><br>\n<a href="https://github.com/cobraroot404-a11y/factoryops-fault-diagnosis"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/2-dark.svg"><img width="49%" alt="FactoryOps | From motor faults to recovery checks" src="./assets/2-light.svg"></picture></a><a href="https://github.com/cobraroot404-a11y/fraudshield"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/3-dark.svg"><img width="49%" alt="FraudShield | Transaction risk and shared devices" src="./assets/3-light.svg"></picture></a><br>\n<a href="https://github.com/cobraroot404-a11y/cross-modal-zero-shot-classification"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/4-dark.svg"><img width="49%" alt="Zero-Shot Classifier | Rank image labels without retraining" src="./assets/4-light.svg"></picture></a><a href="https://github.com/cobraroot404-a11y/smart-bathroom-ventilation"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/5-dark.svg"><img width="49%" alt="Smart Ventilation | Humidity control with offline fallback" src="./assets/5-light.svg"></picture></a><br>\n</p>\n\n**[LinkedIn](https://www.linkedin.com/in/gautham-elampirai-1a55581b5)** &nbsp; / &nbsp; [All repositories](https://github.com/cobraroot404-a11y?tab=repositories)\n')
+          import re
+          md=Path('README.md')
+          md.write_text(re.sub(r'(\./assets/[\w-]+\.svg)(?:\?v=\d+)?',r'\1?v=4',md.read_text()))
       - name: Publish only changed assets
         run: |
           git config user.name "github-actions[bot]"
@@ -97,3 +108,4 @@ jobs:
           git add README.md assets/*.svg
           git diff --cached --quiet || git commit -m "Refresh profile artwork"
           git push
+
