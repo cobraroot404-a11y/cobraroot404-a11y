@@ -1,16 +1,13 @@
-## Hi there 👋
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg"><img width="100%" alt="Gautham Elampirai | Applied AI, Data Engineering and Cloud" src="./assets/hero-light.svg"></picture>
 
-<!--
-**cobraroot404-a11y/cobraroot404-a11y** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/overview-dark.svg"><img width="100%" alt="Applied AI, data pipelines and technical stack" src="./assets/overview-light.svg"></picture>
 
-Here are some ideas to get you started:
+### Selected projects
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<p>
+<a href="https://github.com/cobraroot404-a11y/enterprise-ai-ops-platform"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/0-dark.svg"><img width="49%" alt="Enterprise AI Operations | Cited answers from maintenance manuals" src="./assets/0-light.svg"></picture></a><a href="https://github.com/cobraroot404-a11y/embedded-device-power-analytics"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/1-dark.svg"><img width="49%" alt="Device Power Analytics | Live energy use and device anomalies" src="./assets/1-light.svg"></picture></a><br>
+<a href="https://github.com/cobraroot404-a11y/factoryops-fault-diagnosis"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/2-dark.svg"><img width="49%" alt="FactoryOps | From motor faults to recovery checks" src="./assets/2-light.svg"></picture></a><a href="https://github.com/cobraroot404-a11y/fraudshield"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/3-dark.svg"><img width="49%" alt="FraudShield | Transaction risk and shared devices" src="./assets/3-light.svg"></picture></a><br>
+<a href="https://github.com/cobraroot404-a11y/cross-modal-zero-shot-classification"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/4-dark.svg"><img width="49%" alt="Zero-Shot Classifier | Rank image labels without retraining" src="./assets/4-light.svg"></picture></a><a href="https://github.com/cobraroot404-a11y/smart-bathroom-ventilation"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/5-dark.svg"><img width="49%" alt="Smart Ventilation | Humidity control with offline fallback" src="./assets/5-light.svg"></picture></a><br>
+</p>
+
+**[LinkedIn](https://www.linkedin.com/in/gautham-elampirai-1a55581b5)** &nbsp; / &nbsp; [All repositories](https://github.com/cobraroot404-a11y?tab=repositories)
