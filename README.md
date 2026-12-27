@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg"><img width="100%" alt="Gautham Elampirai | M.Tech Cloud Computing | Forward-Deployed &amp; AI/ML Engineering | RAG &amp; LLMs | Python | FastAPI | Cloud-Native Systems" src="./assets/hero-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg?v=3"><img width="100%" alt="Gautham Elampirai | M.Tech Cloud Computing | Forward-Deployed &amp; AI/ML Engineering | RAG &amp; LLMs | Python | FastAPI | Cloud-Native Systems" src="./assets/hero-light.svg?v=3"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/overview-dark.svg"><img width="100%" alt="Applied AI, data pipelines and technical stack" src="./assets/overview-light.svg"></picture>
 
