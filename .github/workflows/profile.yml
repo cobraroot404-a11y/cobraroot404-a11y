@@ -88,9 +88,8 @@ jobs:
            for i,(tag,t) in enumerate([('HEAD','Building AI tools for maintenance and operations teams'),('data','Built batch ETL in Databricks with PySpark and Delta Lake'),('ai','Built a retrieval assistant with citations and human review'),('iot','Tracked energy use across simulated device fleets'),('ml','Presented fraud detection research at ASIACONF 2026')]):
             a.append('<g '+fx(.32+i*.125)+'>');y=70+i*32;rect(17,y-11,12,12,red);txt(47,y,tag,15,red,700);txt(129,y,t,17);a.append("</g>")
            label(16,246,'stack');txt(99,246,'ls ./tools',14,sub)
-           power=.76 if dark else .43
-           core='#fff1ee' if dark else '#fffbfb'
-           a.append(f'<defs><filter id="neon" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.8" result="soft"/><feComponentTransfer in="soft" result="halo"><feFuncA type="linear" slope="{power}"/></feComponentTransfer><feMerge><feMergeNode in="halo"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="pool"><stop stop-color="#ff153c" stop-opacity="{power}"/><stop offset=".46" stop-color="#ff153c" stop-opacity="{power*.42}"/><stop offset="1" stop-color="#ff153c" stop-opacity="0"/></radialGradient><linearGradient id="tube"><stop stop-color="#ff1745" stop-opacity="0"/><stop offset=".2" stop-color="#ff1745"/><stop offset=".5" stop-color="{core}"/><stop offset=".8" stop-color="#ff1745"/><stop offset="1" stop-color="#ff1745" stop-opacity="0"/></linearGradient></defs>')
+           pairs={'python':('#3776ab','#ffd343'),'vite':('#41d1ff','#bd34fe','#ffce36'),'vitest':('#729b1b','#fcc72b'),'scikitlearn':('#3499cd','#f89939'),'pandas':('#8464f3','#e70488','#ffca00'),'grafana':('#f05a28','#ffae00'),'pytest':('#009fe3','#009fe3','#f7b52c'),'javascript':('#f7df1e','#f7df1e'),'react':('#61dafb','#61dafb'),'amazonwebservices':('#ff9900','#ff9900')}
+           a.append('<defs><filter id="gas" x="-100%" y="-100%" width="300%" height="300%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.1" result="outer"/><feGaussianBlur in="SourceGraphic" stdDeviation=".95" result="inner"/><feMerge><feMergeNode in="outer"/><feMergeNode in="outer"/><feMergeNode in="inner"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>')
            stack=[
             'Python:python:4584B6 FastAPI:fastapi:00A98F Pydantic:pydantic:E92063 SQL:sql:6089CB PostgreSQL:postgresql:5188B5 MongoDB:mongodb:38AB59 MQTT:mqtt:AC67BC',
             'PyTorch:pytorch:EE4C2C scikit-learn:scikitlearn:F7931E pandas:pandas:985ADC Ollama:ollama:auto Streamlit:streamlit:FF4B4B Databricks:databricks:FF4936 PySpark:apachespark:E87318',
@@ -111,12 +110,25 @@ jobs:
               if not icon.exists() and slug=='amazonwebservices':icon=icon.with_name('amazonaws.svg')
               logo=icon.read_text().split('</title>')[-1].split('</svg>')[0]
               assert '<path' in logo and '<svg' not in logo,slug
-             if dark:c={'postgresql':'#76baff','typescript':'#55aaff','pandas':'#bc93ff','python':'#63b6ff','fastapi':'#19dfbd','pydantic':'#ff4986','githubactions':'#5eaaff','react':'#52daff','mqtt':'#dc98ed'}.get(slug,c)
-             a.append(f'<g {fx(.35+row*.13+col*.035)}><ellipse cx="{x}" cy="{y+43}" rx="40" ry="9" fill="url(#pool)"/><rect x="{x-27}" y="{y+42}" width="54" height="2" rx="1" fill="url(#tube)"/><g transform="translate({x-18} {y-1}) scale(1.5)" filter="url(#neon)" color="{c}" fill="{c}">{logo}</g>')
+             colors=pairs.get(slug,(c,c))
+             def tint(h,t):
+              return '#'+''.join('%02x'%round(int(h[k:k+2],16)*(1-t)+255*t) for k in (1,3,5))
+             detailed=slug in ('postgresql','ollama','githubactions','docker','scikitlearn','amazonwebservices','react','espressif','grafana','apachespark')
+             a.append(f'<g {fx(.35+row*.13+col*.035)}><g transform="translate({x-21} {y-1}) scale(1.75)" stroke-linejoin="round" stroke-linecap="round">')
+             for kind,t in [('gas',0),('core',.68 if dark else .29)]:
+              stops=''.join(f'<stop offset="{j/(len(colors)-1)}" stop-color="{tint(h,t)}"/>' for j,h in enumerate(colors))
+              if slug=='python':stops='<stop offset=".45" stop-color="'+tint(colors[0],t)+'"/><stop offset=".55" stop-color="'+tint(colors[1],t)+'"/>'
+              a.append(f'<linearGradient id="{kind}{slug}" x2="55%" y2="100%">{stops}</linearGradient>')
+             tube=f'url(#gas{slug})';core=f'url(#core{slug})'
+             if slug=='sql':logo=logo.replace('stroke="currentColor" stroke-width="1.8"','')
+             fill=.62 if detailed else (.14 if dark else .21)
+             width=.43 if detailed else 1.06
+             a.append(f'<g filter="url(#gas)" stroke="{tube}" stroke-width="{width}" fill="{tube}" fill-opacity="{fill}">{logo}</g>')
+             a.append(f'<g stroke="{core}" stroke-width="{.22 if detailed else .46}" fill="none">{logo}</g></g>')
              a.append(f'<text x="{x}" y="{y+65}" text-anchor="middle" fill="{ink}" font-family="DejaVu Sans Mono,monospace" font-size="16">{name}</text></g>')
            import xml.etree.ElementTree as ET
            ET.fromstring(''.join(a)+'</svg>')
-           save('neon-v8')
+           save('tube-v9')
            for i,(slug,title,desc,tools) in enumerate(projects):
             init(468,128);a.append("<g "+fx(.45+i*.12)+">");rect(0,0,468,1,line);rect(6,22,12,12,red);txt(30,35,title,20,ink,700);txt(422,35,'0'+str(i+1),15,sub);txt(7,71,desc,17);txt(7,106,tools,15,sub);a.append("</g>");save(str(i))
           
@@ -124,7 +136,7 @@ jobs:
            Path("README.md").write_text('<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg"><img width="100%" alt="Gautham Elampirai | M.Tech Cloud Computing | Forward-Deployed &amp; AI/ML Engineering | RAG &amp; LLMs | Python | FastAPI | Cloud-Native Systems" src="./assets/hero-light.svg"></picture>\n\n<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/overview-dark.svg"><img width="100%" alt="Applied AI and technical stack including Python, FastAPI, PostgreSQL, PyTorch, Databricks, React, Docker and AWS" src="./assets/overview-light.svg"></picture>\n\n### Selected projects\n\n<p>\n<a href="https://github.com/cobraroot404-a11y/enterprise-ai-ops-platform"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/0-dark.svg"><img width="49%" alt="Enterprise AI Operations | Cited answers from maintenance manuals" src="./assets/0-light.svg"></picture></a><a href="https://github.com/cobraroot404-a11y/embedded-device-power-analytics"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/1-dark.svg"><img width="49%" alt="Device Power Analytics | Live energy use and device anomalies" src="./assets/1-light.svg"></picture></a><br>\n<a href="https://github.com/cobraroot404-a11y/factoryops-fault-diagnosis"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/2-dark.svg"><img width="49%" alt="FactoryOps | From motor faults to recovery checks" src="./assets/2-light.svg"></picture></a><a href="https://github.com/cobraroot404-a11y/fraudshield"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/3-dark.svg"><img width="49%" alt="FraudShield | Transaction risk and shared devices" src="./assets/3-light.svg"></picture></a><br>\n<a href="https://github.com/cobraroot404-a11y/cross-modal-zero-shot-classification"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/4-dark.svg"><img width="49%" alt="Zero-Shot Classifier | Rank image labels without retraining" src="./assets/4-light.svg"></picture></a><a href="https://github.com/cobraroot404-a11y/smart-bathroom-ventilation"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/5-dark.svg"><img width="49%" alt="Smart Ventilation | Humidity control with offline fallback" src="./assets/5-light.svg"></picture></a><br>\n</p>\n\n**[LinkedIn](https://www.linkedin.com/in/gautham-elampirai-1a55581b5)** &nbsp; / &nbsp; [All repositories](https://github.com/cobraroot404-a11y?tab=repositories)\n')
           import re
           md=Path('README.md')
-          md.write_text(re.sub(r'(\./assets/[\w-]+\.svg)(?:\?v=\d+)?',r'\1?v=5',md.read_text().replace('assets/hero-', 'assets/portrait-v7-').replace('assets/stack-v7-', 'assets/neon-v8-').replace('Applied AI, data pipelines and technical stack','Python, FastAPI, SQL, PostgreSQL, PyTorch, pandas, Databricks, PySpark, React, TypeScript, Docker, AWS and monitoring tools')))
+          md.write_text(re.sub(r'(\./assets/[\w-]+\.svg)(?:\?v=\d+)?',r'\1?v=5',md.read_text().replace('assets/hero-', 'assets/portrait-v7-').replace('assets/neon-v8-', 'assets/tube-v9-').replace('Applied AI, data pipelines and technical stack','Python, FastAPI, SQL, PostgreSQL, PyTorch, pandas, Databricks, PySpark, React, TypeScript, Docker, AWS and monitoring tools')))
       - name: Publish only changed assets
         run: |
           git config user.name "github-actions[bot]"
@@ -132,6 +144,7 @@ jobs:
           git add README.md assets/*.svg
           git diff --cached --quiet || git commit -m "Refresh profile artwork"
           git push
+
 
 
 
