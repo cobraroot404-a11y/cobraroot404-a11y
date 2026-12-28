@@ -1,6 +1,10 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/portrait-v7-dark.svg?v=5"><img width="100%" alt="Gautham Elampirai | M.Tech Cloud Computing | Forward-Deployed &amp; AI/ML Engineering | RAG &amp; LLMs | Python | FastAPI | Cloud-Native Systems" src="./assets/portrait-v7-light.svg?v=5"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/about-v10-dark.svg?v=5"><img width="100%" alt="About: I build AI tools that turn fault reports into tickets for human review. Built a RAG pipeline with pgvector that cites sources or abstains. Isolated two demo tenants using PostgreSQL row-level security. Deduplicated MQTT telemetry by message ID in a TimescaleDB pipeline. Built a Databricks ETL pipeline with PySpark, Spark SQL and Delta Lake. Stack: Python, FastAPI, SQL, PostgreSQL, PyTorch, pandas, Databricks, PySpark, React, TypeScript, Docker, AWS and monitoring tools" src="./assets/about-v10-light.svg?v=5"></picture>
+> **[ASIACONF 2026](https://drive.google.com/file/d/1WMaHYk92b4cZ6AxTE6GMnnYduozwPIOd/view?usp=drivesdk) · Conference presentation**  
+> Authored and presented research on transaction monitoring and fraud prevention using graph embeddings and anomaly detection.  
+> **[View certificate ↗](https://drive.google.com/file/d/1WMaHYk92b4cZ6AxTE6GMnnYduozwPIOd/view?usp=drivesdk)** · [Explore FraudShield](https://github.com/cobraroot404-a11y/fraudshield)
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/delivery-v11-dark.svg?v=5"><img width="100%" alt="About: I build tools that turn fault reports into tickets for supervisor review. Built a pgvector RAG pipeline that cites sources or flags evidence gaps. Configured one platform for two demo customers with isolated data. Handled duplicate and out-of-order MQTT events in a TimescaleDB pipeline. Built a Databricks ETL pipeline with PySpark, Spark SQL and Delta Lake. Stack: Python, FastAPI, SQL, PostgreSQL, PyTorch, pandas, Databricks, PySpark, React, TypeScript, Docker, AWS and monitoring tools" src="./assets/delivery-v11-light.svg?v=5"></picture>
 
 ### Selected projects
 
@@ -11,7 +15,5 @@
 <a href="https://github.com/cobraroot404-a11y/factoryops-fault-diagnosis"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/2-dark.svg?v=5"><img width="49%" alt="FactoryOps | From motor faults to recovery checks" src="./assets/2-light.svg?v=5"></picture></a><a href="https://github.com/cobraroot404-a11y/fraudshield"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/3-dark.svg?v=5"><img width="49%" alt="FraudShield | Transaction risk and shared devices" src="./assets/3-light.svg?v=5"></picture></a><br>
 <a href="https://github.com/cobraroot404-a11y/cross-modal-zero-shot-classification"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/4-dark.svg?v=5"><img width="49%" alt="Zero-Shot Classifier | Rank image labels without retraining" src="./assets/4-light.svg?v=5"></picture></a><a href="https://github.com/cobraroot404-a11y/smart-bathroom-ventilation"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/5-dark.svg?v=5"><img width="49%" alt="Smart Ventilation | Humidity control with offline fallback" src="./assets/5-light.svg?v=5"></picture></a><br>
 </p>
-
-**ASIACONF 2026** · I co-authored and presented research on fraud prevention using graph embeddings and anomaly detection.
 
 **[LinkedIn](https://www.linkedin.com/in/gautham-elampirai-1a55581b5)** &nbsp; / &nbsp; [All repositories](https://github.com/cobraroot404-a11y?tab=repositories)
