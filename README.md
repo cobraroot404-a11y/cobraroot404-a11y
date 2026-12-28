@@ -1,6 +1,6 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg?v=5"><img width="100%" alt="Gautham Elampirai | M.Tech Cloud Computing | Forward-Deployed &amp; AI/ML Engineering | RAG &amp; LLMs | Python | FastAPI | Cloud-Native Systems" src="./assets/hero-light.svg?v=5"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/portrait-v7-dark.svg?v=5"><img width="100%" alt="Gautham Elampirai | M.Tech Cloud Computing | Forward-Deployed &amp; AI/ML Engineering | RAG &amp; LLMs | Python | FastAPI | Cloud-Native Systems" src="./assets/portrait-v7-light.svg?v=5"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tech-stack-v6-dark.svg?v=5"><img width="100%" alt="Python, FastAPI, SQL, PostgreSQL, PyTorch, pandas, Databricks, PySpark, React, TypeScript, Docker, AWS and monitoring tools" src="./assets/tech-stack-v6-light.svg?v=5"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/stack-v7-dark.svg?v=5"><img width="100%" alt="Python, FastAPI, SQL, PostgreSQL, PyTorch, pandas, Databricks, PySpark, React, TypeScript, Docker, AWS and monitoring tools" src="./assets/stack-v7-light.svg?v=5"></picture>
 
 ### Selected projects
 
