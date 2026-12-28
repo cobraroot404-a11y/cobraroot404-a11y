@@ -82,8 +82,21 @@ jobs:
            a.append('<defs><linearGradient id="shine"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="letters">'+''.join(el.split(' style=')[0]+'/>' for el in a if el.startswith('<rect ') and 'width="13.5"' in el)+'</clipPath></defs><g clip-path="url(#letters)"><path class="shine" fill="url(#shine)" d="M0 55h115L54 170H-61Z" style="animation:sweep 10s ease-in-out 2s infinite"/></g>')
            rect(842,225,8,16,red,'style="animation:breathe 2.4s ease-in-out infinite"')
            save('portrait-v7')
+           art=a[2:-1]
+           init(560,288)
+           a.append('<g transform="translate(0 5) scale(.56)">')
+           a.extend(el for el in art if el.startswith('<g style='))
+           a.append('</g>')
+           txt(171,42,'GAUTHAM ELAMPIRAI',21,ink,700)
+           txt(171,68,'CHENNAI, IN',17,sub)
+           a.append('<g transform="translate(-18 52) scale(.59)">')
+           a.extend(el for el in art if 'width="13.5"' in el)
+           a.append('</g>')
+           for n,t in enumerate(['M.Tech Cloud Computing','Forward-Deployed & AI/ML Engineering','RAG & LLMs | Python | FastAPI','Cloud-Native Systems']):
+            txt(16,187+29*n,t,20,ink,700)
+           save('intro-v14')
            for mobile in (False,True):
-            init(560,1210) if mobile else init(960,636)
+            init(560,1082) if mobile else init(960,636)
             label(16,33,'about');txt(99,33,'git log --oneline',14,sub)
             rect(22,63,2,252 if mobile else 132,pal[2])
             for i,(tag,t) in enumerate([('HEAD','I build tools that turn fault reports into tickets for supervisor review'),('rag','Built a pgvector RAG pipeline that cites sources or flags evidence gaps'),('config','Configured one platform for two demo customers with isolated data'),('iot','Handled duplicate and out-of-order MQTT events in a TimescaleDB pipeline'),('data','Built a Databricks ETL pipeline with PySpark, Spark SQL and Delta Lake')]):
@@ -107,7 +120,7 @@ jobs:
              flat=' '.join(stack).split()
              stack=[' '.join(flat[k:k+4]) for k in range(0,28,4)]
             for row,items in enumerate(stack):
-             y=409+row*115 if mobile else 275+row*95
+             y=409+row*96 if mobile else 275+row*95
              if row:rect(16,y-15,528 if mobile else 928,1,line)
              for col,item in enumerate(items.split()):
               name,slug,color=item.split(':');name=name.replace('~',' ')
@@ -125,7 +138,7 @@ jobs:
               def tint(h,t):
                return '#'+''.join('%02x'%round(int(h[k:k+2],16)*(1-t)+255*t) for k in (1,3,5))
               detailed=slug in ('postgresql','ollama','githubactions','docker','scikitlearn','amazonwebservices','react','espressif','grafana','apachespark')
-              a.append(f'<g {fx(.35+row*.13+col*.035)}><g transform="translate({x-(28 if mobile else 21)} {y-1}) scale({2.333 if mobile else 1.75})" stroke-linejoin="round" stroke-linecap="round">')
+              a.append(f'<g {fx(.35+row*.13+col*.035)}><g transform="translate({x-(21)} {y-1}) scale({1.75})" stroke-linejoin="round" stroke-linecap="round">')
               for kind,t in [('gas',0),('core',.68 if dark else .29)]:
                stops=''.join(f'<stop offset="{j/(len(colors)-1)}" stop-color="{tint(h,t)}"/>' for j,h in enumerate(colors))
                if slug=='python':stops='<stop offset=".45" stop-color="'+tint(colors[0],t)+'"/><stop offset=".55" stop-color="'+tint(colors[1],t)+'"/>'
@@ -138,12 +151,19 @@ jobs:
               a.append(f'<g class="tubePulse" color="{colors[0]}" style="animation-delay:{delay:.2f}s">')
               a.append(f'<g filter="url(#gas)" stroke="{tube}" stroke-width="{width}" fill="{tube}" fill-opacity="{fill}">{logo}</g>')
               a.append(f'<g stroke="{core}" stroke-width="{.22 if detailed else .46}" fill="none">{logo}</g></g></g>')
-              a.append(f'<text x="{x}" y="{y+(84 if mobile else 65)}" text-anchor="middle" fill="{ink}" font-family="DejaVu Sans Mono,monospace" font-size="{17 if mobile else 16}">{name}</text></g>')
+              a.append(f'<text x="{x}" y="{y+(65)}" text-anchor="middle" fill="{ink}" font-family="DejaVu Sans Mono,monospace" font-size="{18 if mobile else 16}">{name}</text></g>')
             import xml.etree.ElementTree as ET
             ET.fromstring(''.join(a)+'</svg>')
-            save('phone-v13' if mobile else 'wave-v13')
+            save('compact-v14' if mobile else 'wave-v13')
            for i,(slug,title,desc,tools) in enumerate(projects):
             init(468,128);a.append("<g "+fx(.45+i*.12)+">");rect(0,0,468,1,line);rect(6,22,12,12,red);txt(30,35,title,20,ink,700);txt(422,35,'0'+str(i+1),15,sub);txt(7,71,desc,17);txt(7,106,tools,15,sub);a.append("</g>");save(str(i))
+            import textwrap
+            init(270,202);rect(8,1,250,1,line);rect(8,17,9,9,red)
+            txt(26,26,'0'+str(i+1),15,sub)
+            for j,t in enumerate(textwrap.wrap(title,20)):txt(8,53+j*23,t,20,ink,700)
+            for j,t in enumerate(textwrap.wrap(desc,23)):txt(8,103+j*21,t,18)
+            for j,t in enumerate(textwrap.wrap(tools.replace('   /   ',' / '),25)):txt(8,171+j*20,t,16,sub)
+            save('card-v14-'+str(i))
           
           if not Path("README.md").exists() or Path("README.md").read_text().startswith("## Hi there") and "Here are some ideas to get you started:" in Path("README.md").read_text() or Path("README.md").read_text().strip() in ("", "# cobraroot404-a11y"):
            Path("README.md").write_text('<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg"><img width="100%" alt="Gautham Elampirai | M.Tech Cloud Computing | Forward-Deployed &amp; AI/ML Engineering | RAG &amp; LLMs | Python | FastAPI | Cloud-Native Systems" src="./assets/hero-light.svg"></picture>\n\n<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/overview-dark.svg"><img width="100%" alt="Applied AI and technical stack including Python, FastAPI, PostgreSQL, PyTorch, Databricks, React, Docker and AWS" src="./assets/overview-light.svg"></picture>\n\n### Selected projects\n\n<p>\n<a href="https://github.com/cobraroot404-a11y/enterprise-ai-ops-platform"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/0-dark.svg"><img width="49%" alt="Enterprise AI Operations | Cited answers from maintenance manuals" src="./assets/0-light.svg"></picture></a><a href="https://github.com/cobraroot404-a11y/embedded-device-power-analytics"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/1-dark.svg"><img width="49%" alt="Device Power Analytics | Live energy use and device anomalies" src="./assets/1-light.svg"></picture></a><br>\n<a href="https://github.com/cobraroot404-a11y/factoryops-fault-diagnosis"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/2-dark.svg"><img width="49%" alt="FactoryOps | From motor faults to recovery checks" src="./assets/2-light.svg"></picture></a><a href="https://github.com/cobraroot404-a11y/fraudshield"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/3-dark.svg"><img width="49%" alt="FraudShield | Transaction risk and shared devices" src="./assets/3-light.svg"></picture></a><br>\n<a href="https://github.com/cobraroot404-a11y/cross-modal-zero-shot-classification"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/4-dark.svg"><img width="49%" alt="Zero-Shot Classifier | Rank image labels without retraining" src="./assets/4-light.svg"></picture></a><a href="https://github.com/cobraroot404-a11y/smart-bathroom-ventilation"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/5-dark.svg"><img width="49%" alt="Smart Ventilation | Humidity control with offline fallback" src="./assets/5-light.svg"></picture></a><br>\n</p>\n\n**[LinkedIn](https://www.linkedin.com/in/gautham-elampirai-1a55581b5)** &nbsp; / &nbsp; [All repositories](https://github.com/cobraroot404-a11y?tab=repositories)\n')
@@ -160,10 +180,11 @@ jobs:
           cert='https://drive.google.com/file/d/1WMaHYk92b4cZ6AxTE6GMnnYduozwPIOd/view?usp=drivesdk'
           paper=f'> **[ASIACONF 2026]({cert}) · Conference presentation**  \n> Authored and presented research on transaction monitoring and fraud prevention using graph embeddings and anomaly detection.  \n> **[View certificate ↗]({cert})** · [Explore FraudShield](https://github.com/cobraroot404-a11y/fraudshield)'
           if cert not in body:body=body.replace('</picture>','</picture>\n\n'+paper,1)
-          if 'phone-v13' not in body:
-           needle='<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/wave-v13-dark.svg'
-           assert needle in body
-           body=body.replace(needle,'<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="./assets/phone-v13-dark.svg?v=5"><source media="(max-width: 767px)" srcset="./assets/phone-v13-light.svg?v=5">'+needle[9:])
+          body=body.replace('assets/phone-v13-', 'assets/compact-v14-')
+          for base,small in [('portrait-v7','intro-v14')]+[(str(i),'card-v14-'+str(i)) for i in range(6)]:
+           needle=f'<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/{base}-dark.svg'
+           if needle in body:
+            body=body.replace(needle,f'<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="./assets/{small}-dark.svg?v=5"><source media="(max-width: 767px)" srcset="./assets/{small}-light.svg?v=5">'+needle[9:])
           md.write_text(body)
       - name: Publish only changed assets
         run: |
@@ -172,6 +193,7 @@ jobs:
           git add README.md assets/*.svg
           git diff --cached --quiet || git commit -m "Refresh profile artwork"
           git push
+
 
 
 
