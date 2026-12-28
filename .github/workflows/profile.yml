@@ -88,6 +88,7 @@ jobs:
            for i,(tag,t) in enumerate([('HEAD','I build tools that turn fault reports into tickets for supervisor review'),('rag','Built a pgvector RAG pipeline that cites sources or flags evidence gaps'),('config','Configured one platform for two demo customers with isolated data'),('iot','Handled duplicate and out-of-order MQTT events in a TimescaleDB pipeline'),('data','Built a Databricks ETL pipeline with PySpark, Spark SQL and Delta Lake')]):
             a.append('<g '+fx(.32+i*.125)+'>');y=70+i*32;rect(17,y-11,12,12,red);txt(47,y,tag,15,red,700);txt(129,y,t,17);a.append("</g>")
            label(16,246,'stack');txt(99,246,'ls ./tools',14,sub)
+           a.append('<style>@keyframes neonWave{0%,32%,100%{opacity:.86;filter:brightness(1) drop-shadow(0 0 0 transparent)}13%{opacity:1;filter:brightness(1.42) drop-shadow(0 0 2.5px currentColor)}}@media(prefers-reduced-motion:no-preference){.tubePulse{animation:neonWave 5s ease-in-out infinite}}</style>')
            pairs={'python':('#3776ab','#ffd343'),'vite':('#41d1ff','#bd34fe','#ffce36'),'vitest':('#729b1b','#fcc72b'),'scikitlearn':('#3499cd','#f89939'),'pandas':('#8464f3','#e70488','#ffca00'),'grafana':('#f05a28','#ffae00'),'pytest':('#009fe3','#009fe3','#f7b52c'),'javascript':('#f7df1e','#f7df1e'),'react':('#61dafb','#61dafb'),'amazonwebservices':('#ff9900','#ff9900')}
            a.append('<defs><filter id="gas" x="-100%" y="-100%" width="300%" height="300%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.1" result="outer"/><feGaussianBlur in="SourceGraphic" stdDeviation=".95" result="inner"/><feMerge><feMergeNode in="outer"/><feMergeNode in="outer"/><feMergeNode in="inner"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>')
            stack=[
@@ -123,12 +124,14 @@ jobs:
              if slug=='sql':logo=logo.replace('stroke="currentColor" stroke-width="1.8"','')
              fill=.62 if detailed else (.14 if dark else .21)
              width=.43 if detailed else 1.06
+             delay=1.35+col*.21+row*.30
+             a.append(f'<g class="tubePulse" color="{colors[0]}" style="animation-delay:{delay:.2f}s">')
              a.append(f'<g filter="url(#gas)" stroke="{tube}" stroke-width="{width}" fill="{tube}" fill-opacity="{fill}">{logo}</g>')
-             a.append(f'<g stroke="{core}" stroke-width="{.22 if detailed else .46}" fill="none">{logo}</g></g>')
+             a.append(f'<g stroke="{core}" stroke-width="{.22 if detailed else .46}" fill="none">{logo}</g></g></g>')
              a.append(f'<text x="{x}" y="{y+65}" text-anchor="middle" fill="{ink}" font-family="DejaVu Sans Mono,monospace" font-size="16">{name}</text></g>')
            import xml.etree.ElementTree as ET
            ET.fromstring(''.join(a)+'</svg>')
-           save('delivery-v11')
+           save('neon-loop-v12')
            for i,(slug,title,desc,tools) in enumerate(projects):
             init(468,128);a.append("<g "+fx(.45+i*.12)+">");rect(0,0,468,1,line);rect(6,22,12,12,red);txt(30,35,title,20,ink,700);txt(422,35,'0'+str(i+1),15,sub);txt(7,71,desc,17);txt(7,106,tools,15,sub);a.append("</g>");save(str(i))
           
@@ -136,7 +139,7 @@ jobs:
            Path("README.md").write_text('<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg"><img width="100%" alt="Gautham Elampirai | M.Tech Cloud Computing | Forward-Deployed &amp; AI/ML Engineering | RAG &amp; LLMs | Python | FastAPI | Cloud-Native Systems" src="./assets/hero-light.svg"></picture>\n\n<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/overview-dark.svg"><img width="100%" alt="Applied AI and technical stack including Python, FastAPI, PostgreSQL, PyTorch, Databricks, React, Docker and AWS" src="./assets/overview-light.svg"></picture>\n\n### Selected projects\n\n<p>\n<a href="https://github.com/cobraroot404-a11y/enterprise-ai-ops-platform"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/0-dark.svg"><img width="49%" alt="Enterprise AI Operations | Cited answers from maintenance manuals" src="./assets/0-light.svg"></picture></a><a href="https://github.com/cobraroot404-a11y/embedded-device-power-analytics"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/1-dark.svg"><img width="49%" alt="Device Power Analytics | Live energy use and device anomalies" src="./assets/1-light.svg"></picture></a><br>\n<a href="https://github.com/cobraroot404-a11y/factoryops-fault-diagnosis"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/2-dark.svg"><img width="49%" alt="FactoryOps | From motor faults to recovery checks" src="./assets/2-light.svg"></picture></a><a href="https://github.com/cobraroot404-a11y/fraudshield"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/3-dark.svg"><img width="49%" alt="FraudShield | Transaction risk and shared devices" src="./assets/3-light.svg"></picture></a><br>\n<a href="https://github.com/cobraroot404-a11y/cross-modal-zero-shot-classification"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/4-dark.svg"><img width="49%" alt="Zero-Shot Classifier | Rank image labels without retraining" src="./assets/4-light.svg"></picture></a><a href="https://github.com/cobraroot404-a11y/smart-bathroom-ventilation"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/5-dark.svg"><img width="49%" alt="Smart Ventilation | Humidity control with offline fallback" src="./assets/5-light.svg"></picture></a><br>\n</p>\n\n**[LinkedIn](https://www.linkedin.com/in/gautham-elampirai-1a55581b5)** &nbsp; / &nbsp; [All repositories](https://github.com/cobraroot404-a11y?tab=repositories)\n')
           import re
           md=Path('README.md')
-          md.write_text(re.sub(r'(\./assets/[\w-]+\.svg)(?:\?v=\d+)?',r'\1?v=5',md.read_text().replace('assets/hero-', 'assets/portrait-v7-').replace('assets/about-v10-', 'assets/delivery-v11-').replace('alt="Python, FastAPI, SQL, PostgreSQL, PyTorch, pandas, Databricks, PySpark, React, TypeScript, Docker, AWS and monitoring tools','alt="About: I build tools that turn fault reports into tickets for supervisor review. Built a pgvector RAG pipeline that cites sources or flags evidence gaps. Configured one platform for two demo customers with isolated data. Handled duplicate and out-of-order MQTT events in a TimescaleDB pipeline. Built a Databricks ETL pipeline with PySpark, Spark SQL and Delta Lake. Stack: '+'Python, FastAPI, SQL, PostgreSQL, PyTorch, pandas, Databricks, PySpark, React, TypeScript, Docker, AWS and monitoring tools')))
+          md.write_text(re.sub(r'(\./assets/[\w-]+\.svg)(?:\?v=\d+)?',r'\1?v=5',md.read_text().replace('assets/hero-', 'assets/portrait-v7-').replace('assets/delivery-v11-', 'assets/neon-loop-v12-').replace('alt="Python, FastAPI, SQL, PostgreSQL, PyTorch, pandas, Databricks, PySpark, React, TypeScript, Docker, AWS and monitoring tools','alt="About: I build tools that turn fault reports into tickets for supervisor review. Built a pgvector RAG pipeline that cites sources or flags evidence gaps. Configured one platform for two demo customers with isolated data. Handled duplicate and out-of-order MQTT events in a TimescaleDB pipeline. Built a Databricks ETL pipeline with PySpark, Spark SQL and Delta Lake. Stack: '+'Python, FastAPI, SQL, PostgreSQL, PyTorch, pandas, Databricks, PySpark, React, TypeScript, Docker, AWS and monitoring tools')))
           root='https://github.com/cobraroot404-a11y/enterprise-ai-ops-platform/blob/main/docs/'
           guide=f'**Enterprise AI Operations** · [Technical walkthrough]({root}customer-delivery/technical-walkthrough.md) · [Architecture diagrams]({root}architecture/diagrams.md) · [Validation report]({root}planning/final-validation-report.md)'
           old='**ASIACONF 2026** · I co-authored and presented research on fraud prevention using graph embeddings and anomaly detection.'
@@ -155,6 +158,7 @@ jobs:
           git add README.md assets/*.svg
           git diff --cached --quiet || git commit -m "Refresh profile artwork"
           git push
+
 
 
 
