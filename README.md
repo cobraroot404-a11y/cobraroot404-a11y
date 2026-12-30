@@ -2,7 +2,7 @@
 
 > <a href="https://drive.google.com/file/d/1WMaHYk92b4cZ6AxTE6GMnnYduozwPIOd/view?usp=drivesdk"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/conference-title-dark.svg?v=10"><img width="420" alt="ASIACONF 2026" src="./assets/conference-title-light.svg?v=10"></picture></a>
 >
-> <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/conference-subtitle-dark.svg?v=10"><img alt="CONFERENCE PRESENTATION" src="./assets/conference-subtitle-light.svg?v=10"></picture><br>
+> <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/conference-subtitle-v2-dark.svg?v=10"><img alt="CONFERENCE PRESENTATION" src="./assets/conference-subtitle-v2-light.svg?v=10"></picture><br>
 > **Authored and presented research applying graph representation learning and anomaly detection to transaction monitoring and fraud prevention.**
 >
 > **[View certificate ↗](https://drive.google.com/file/d/1WMaHYk92b4cZ6AxTE6GMnnYduozwPIOd/view?usp=drivesdk)** · [Explore FraudShield](https://github.com/cobraroot404-a11y/fraudshield)
