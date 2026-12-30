@@ -1,9 +1,9 @@
 <picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="./assets/intro-v14-dark.svg?v=10"><source media="(max-width: 767px)" srcset="./assets/intro-v14-light.svg?v=10"><source media="(prefers-color-scheme: dark)" srcset="./assets/portrait-v7-dark.svg?v=10"><img width="100%" alt="Gautham Elampirai | M.Tech in Cloud Computing | Forward Deployed Engineering | Full-Stack | AI &amp; RAG | Python | SQL | Cloud-Native" src="./assets/portrait-v7-light.svg?v=10"></picture>
 
-> <a href="https://drive.google.com/file/d/1WMaHYk92b4cZ6AxTE6GMnnYduozwPIOd/view?usp=drivesdk"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/conference-title-dark.svg?v=10"><img width="420" alt="ASIACONF 2026" src="./assets/conference-title-light.svg?v=10"></picture></a>
+> <a href="https://drive.google.com/file/d/1WMaHYk92b4cZ6AxTE6GMnnYduozwPIOd/view?usp=drivesdk"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/conference-title-neon-dark.svg?v=10"><img width="420" alt="ASIACONF 2026" src="./assets/conference-title-neon-light.svg?v=10"></picture></a>
 >
-> <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/conference-subtitle-dark.svg?v=10"><img alt="CONFERENCE PRESENTATION" src="./assets/conference-subtitle-light.svg?v=10"></picture><br>
-> **Authored and presented research applying graph representation learning and anomaly detection to transaction monitoring and fraud prevention.**
+> <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/conference-subtitle-neon-dark.svg?v=10"><img alt="CONFERENCE PRESENTATION" src="./assets/conference-subtitle-neon-light.svg?v=10"></picture><br>
+> <picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="./assets/conference-text-neon-compact-dark.svg?v=10"><source media="(max-width: 767px)" srcset="./assets/conference-text-neon-compact-light.svg?v=10"><source media="(prefers-color-scheme: dark)" srcset="./assets/conference-text-neon-wide-dark.svg?v=10"><img alt="Authored and presented research applying graph representation learning and anomaly detection to transaction monitoring and fraud prevention." src="./assets/conference-text-neon-wide-light.svg?v=10"></picture>
 >
 > **[View certificate ↗](https://drive.google.com/file/d/1WMaHYk92b4cZ6AxTE6GMnnYduozwPIOd/view?usp=drivesdk)** · [Explore FraudShield](https://github.com/cobraroot404-a11y/fraudshield)
 
