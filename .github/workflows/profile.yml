@@ -194,8 +194,8 @@ jobs:
           md.write_text(body)
       - name: Publish only changed assets
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "Gautham"
+          git config user.email "cobraroot404-a11y@users.noreply.github.com"
           git add README.md assets/*.svg
           git diff --cached --quiet || git commit -m "Refresh profile artwork"
           git push
